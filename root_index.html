@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
+  <meta name="description" content="Your wardrobe, thoughtfully organized. Meet Outfitly, your personal outfit planner.">
+  <title>Outfitly — Your wardrobe, reimagined</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2325231f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='22' fill='white'%3Eo%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="Outfitly home">
+        <span class="brand-mark">o</span><span>outfitly<span class="brand-period">.</span></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="wardrobe"><span class="nav-icon">▦</span>My wardrobe<span class="nav-count" id="nav-item-count">0</span></button>
+        <button class="nav-link" data-view="outfits"><span class="nav-icon">✳</span>My outfits</button>
+        <button class="nav-link" data-view="planner"><span class="nav-icon">▤</span>Weekly planner</button>
+        <button class="nav-link" data-view="statistics"><span class="nav-icon">◒</span>Statistics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-sparkle">✳</span>
+          <p>Good style is a way to say who you are without speaking.</p>
+          <span class="note-credit">— Rachel Zoe</span>
+        </div>
+        <button class="restore-link" id="restore-samples">↻ &nbsp;Restore sample data</button>
+        <div class="profile-row">
+          <div class="avatar">A</div><div><strong>Alex Morgan</strong><small>Personal closet</small></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>My space</span><span class="crumb-slash">/</span><strong id="current-page">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="icon-button" id="quick-add" aria-label="Add clothing item">＋</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="welcome-date">YOUR STYLE, YOUR STORY</p><h1>Good morning, Alex <span class="wave">✳</span></h1><p class="welcome-copy">A little inspiration for your wardrobe today.</p></div>
+            <button class="button button-dark" data-view="generator"><span>✦</span> Create an outfit</button>
+          </div>
+          <section class="hero-banner">
+            <div class="hero-copy"><span class="hero-kicker">A MOMENT FOR YOU</span><h2>Wear what<br>makes you <em>feel</em>.</h2><p>Your closet is full of possibilities. Let's find the one that feels like you.</p><button class="button button-light" data-view="generator">Find my look <span>↗</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="sun-disc"></div><div class="hero-orbit"></div><div class="hero-figure"><span class="figure-head"></span><span class="figure-body"></span><span class="figure-leg leg-one"></span><span class="figure-leg leg-two"></span></div><div class="hero-flower">✳</div><span class="hero-caption">THE ART OF GETTING DRESSED</span></div>
+            <span class="hero-index">01 — 04</span>
+          </section>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon peach">▦</span><div class="stat-meta">WARDROBE PIECES</div><div class="stat-value" id="dash-items">0</div><span class="stat-foot">Pieces you love</span></article>
+            <article class="stat-card"><span class="stat-icon lavender">✳</span><div class="stat-meta">SAVED OUTFITS</div><div class="stat-value" id="dash-outfits">0</div><span class="stat-foot">Looks ready to wear</span></article>
+            <article class="stat-card"><span class="stat-icon rose">♡</span><div class="stat-meta">YOUR FAVORITES</div><div class="stat-value" id="dash-favorites">0</div><span class="stat-foot">Pieces & looks you adore</span></article>
+            <article class="stat-card"><span class="stat-icon sage">▤</span><div class="stat-meta">THIS WEEK</div><div class="stat-value" id="dash-plans">0</div><span class="stat-foot">Days with a plan</span></article>
+          </div>
+          <div class="dashboard-columns">
+            <section class="panel recent-panel"><div class="section-heading"><div><p class="eyebrow">FRESH FROM YOUR CLOSET</p><h2>Recently added</h2></div><button class="text-link" data-view="wardrobe">View wardrobe <span>↗</span></button></div><div class="recent-items" id="recent-items"></div></section>
+            <section class="panel outfit-panel"><div class="section-heading"><div><p class="eyebrow">YOUR SIGNATURE LOOKS</p><h2>Recent outfits</h2></div><button class="text-link" data-view="outfits">See all <span>↗</span></button></div><div class="recent-outfits" id="recent-outfits"></div></section>
+          </div>
+          <section class="panel week-preview"><div class="section-heading"><div><p class="eyebrow">MAKE SPACE FOR STYLE</p><h2>Your week, at a glance</h2></div><button class="text-link" data-view="planner">Plan your week <span>↗</span></button></div><div class="mini-week" id="mini-week"></div></section>
+        </section>
+
+        <section class="view" id="view-wardrobe">
+          <div class="page-heading"><div><p class="eyebrow">EVERY PIECE, A POSSIBILITY</p><h1>My wardrobe</h1><p class="welcome-copy">A home for the pieces that make you, you.</p></div><button class="button button-dark" id="add-item"><span>＋</span> Add a piece</button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="wardrobe-search" type="search" placeholder="Search your wardrobe..." aria-label="Search wardrobe"></label><select class="select-control" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Jackets</option><option>Shoes</option><option>Accessories</option></select><button class="filter-chip" id="favorites-filter" aria-pressed="false">♡ Favorites</button><span class="result-count" id="wardrobe-count"></span></div>
+          <div class="wardrobe-grid" id="wardrobe-grid"></div>
+        </section>
+
+        <section class="view" id="view-generator">
+          <div class="page-heading"><div><p class="eyebrow">A LITTLE MAGIC, A LOT OF YOU</p><h1>Outfit generator</h1><p class="welcome-copy">Let your wardrobe do the thinking. You just show up.</p></div></div>
+          <div class="generator-layout"><section class="generator-controls panel"><span class="generator-icon">✦</span><p class="eyebrow">SET THE SCENE</p><h2>Where are you headed?</h2><p class="muted">Choose an occasion and we'll put together a look from your wardrobe.</p><label for="occasion-select">THE OCCASION</label><select class="select-control full-control" id="occasion-select"><option>Casual</option><option>University</option><option>Work</option><option>Party</option><option>Formal</option><option>Sport</option></select><button class="button button-dark full-button" id="generate-outfit">✦ &nbsp; Create my look</button><p class="tiny-note">Every look is made from pieces you already own.</p></section><section class="generated-look panel" id="generated-look"><div class="empty-generator"><span>✳</span><h2>Your next favorite look<br>is just around the corner.</h2><p>Choose an occasion, then let us surprise you.</p><button class="button button-outline" id="generate-empty">Surprise me <span>↗</span></button></div></section></div>
+        </section>
+
+        <section class="view" id="view-outfits">
+          <div class="page-heading"><div><p class="eyebrow">LOOKS THAT FEEL LIKE YOU</p><h1>My outfits</h1><p class="welcome-copy">All your favorite combinations, together in one place.</p></div><button class="button button-dark" data-view="generator"><span>✦</span> Create an outfit</button></div>
+          <div class="toolbar outfits-toolbar"><span class="result-count" id="outfit-count"></span><button class="filter-chip" id="outfit-favorites-filter" aria-pressed="false">♡ Favorites</button></div>
+          <div class="outfits-grid" id="outfits-grid"></div>
+        </section>
+
+        <section class="view" id="view-planner">
+          <div class="page-heading"><div><p class="eyebrow">MAKE ROOM FOR GOOD DAYS</p><h1>Weekly planner</h1><p class="welcome-copy">A little less what-to-wear, a little more you-time.</p></div><div class="week-date-pill" id="week-range"></div></div>
+          <div class="planner-note"><span>✦</span><p>Plan your outfits ahead and make every morning feel effortless.</p></div>
+          <div class="planner-grid" id="planner-grid"></div>
+        </section>
+
+        <section class="view" id="view-statistics">
+          <div class="page-heading"><div><p class="eyebrow">GET TO KNOW YOUR STYLE</p><h1>Your style story</h1><p class="welcome-copy">A closer look at the pieces and colors you reach for.</p></div></div>
+          <div class="stats-grid statistics-top"><article class="stat-card"><span class="stat-icon peach">▦</span><div class="stat-meta">TOTAL PIECES</div><div class="stat-value" id="stat-total-items">0</div><span class="stat-foot">In your wardrobe</span></article><article class="stat-card"><span class="stat-icon lavender">✳</span><div class="stat-meta">OUTFITS CREATED</div><div class="stat-value" id="stat-total-outfits">0</div><span class="stat-foot">Saved looks</span></article><article class="stat-card"><span class="stat-icon sage">◒</span><div class="stat-meta">CATEGORIES</div><div class="stat-value">6</div><span class="stat-foot">Ways to express yourself</span></article></div>
+          <div class="statistics-grid"><section class="panel chart-panel"><div class="section-heading"><div><p class="eyebrow">A LITTLE BIT OF EVERYTHING</p><h2>Wardrobe by category</h2></div></div><div id="category-stats" class="category-stats"></div></section><section class="panel chart-panel"><div class="section-heading"><div><p class="eyebrow">YOUR COLOR STORY</p><h2>Most-loved colors</h2></div></div><div id="color-stats" class="color-stats"></div></section><section class="panel chart-panel frequent-panel"><div class="section-heading"><div><p class="eyebrow">ON REPEAT</p><h2>Most-worn pieces</h2></div></div><div id="frequent-items" class="frequent-items"></div><p class="tiny-note">Mark a planned look as worn to build your style story.</p></section></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></section></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
